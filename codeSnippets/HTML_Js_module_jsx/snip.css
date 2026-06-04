@@ -1,0 +1,16 @@
+.bgi {
+  display: flex;
+  flex-direction: column;
+}
+
+.headingClass {
+  font-family: Roboto;
+  font-size: 30px;
+  color: orange;
+}
+
+.paraClass {
+  font-family: Roboto;
+  font-size: 20px;
+  color: green;
+}

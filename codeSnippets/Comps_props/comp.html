@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src="https://unpkg.com/react@17.0.0/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@17.0.0/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.12.4/babel.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;1,100;1,300;1,400;1,500;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./comp.css" />
+  </head>
+  <body>
+    <div id="parentId"></div>
+    <script type="text/babel">
+      let parentElement = document.getElementById("parentId");
+      const ComponentWithoutProps = () => {
+        return (
+          <h1 className="headingClass">
+            Hi Upendra,welcome to comps and props.This is Component without
+            props
+          </h1>
+        );
+      };
+      //ReactDOM.render(<ComponentWithoutProps />, parentElement);
+
+      const ComponentWithProps = (props) => {
+        const { className, textContent } = props;
+        return <h1 className={className}>{textContent}</h1>;
+      };
+
+      ReactDOM.render(
+        <div>
+          <ComponentWithProps
+            className="headingClass"
+            textContent="This is first Component with Props"
+          />
+          <ComponentWithProps
+            className="headingClass"
+            textContent="This is second Component with Props"
+          />
+        </div>,
+        parentElement
+      );
+
+      let ComposableComponent = () => {
+        return (
+          <div>
+            <ComponentWithProps
+              className="headingClass"
+              textContent="This is first Component with Props"
+            />
+            <ComponentWithProps
+              className="headingClass"
+              textContent="This is second Component with Props"
+            />
+          </div>
+        );
+        ReactDOM.render(<ComposableComponent />, parentElement);
+      };
+    </script>
+  </body>
+</html>
